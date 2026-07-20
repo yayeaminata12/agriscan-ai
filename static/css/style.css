@@ -1,0 +1,147 @@
+:root {
+    --agri-pink: #ff6f9c;
+    --agri-pink-light: #ffe3ec;
+    --agri-green: #4caf7d;
+    --agri-green-dark: #2f7a56;
+    --agri-bg: #fdf6f9;
+}
+
+body {
+    background-color: var(--agri-bg);
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Navbar */
+.navbar-agri {
+    background: linear-gradient(90deg, var(--agri-pink), var(--agri-green));
+}
+.navbar-agri .navbar-brand,
+.navbar-agri .nav-link {
+    color: #fff !important;
+    font-weight: 500;
+}
+.navbar-agri .nav-link:hover {
+    color: var(--agri-pink-light) !important;
+}
+
+/* Boutons */
+.btn-agri {
+    background: linear-gradient(90deg, var(--agri-pink), var(--agri-green));
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    border-radius: 30px;
+    padding: 10px 20px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-agri:hover {
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(255, 111, 156, 0.35);
+}
+.bg-agri {
+    background: linear-gradient(90deg, var(--agri-pink), var(--agri-green)) !important;
+}
+
+/* Auth */
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 18px;
+    border: none;
+}
+.auth-icon {
+    font-size: 2.5rem;
+    color: var(--agri-pink);
+}
+
+/* Dashboard */
+.stat-card {
+    border-radius: 16px;
+    border: none;
+    background: linear-gradient(135deg, var(--agri-pink-light), #fff);
+}
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--agri-green-dark);
+}
+.stat-label {
+    color: #888;
+}
+
+.result-thumb {
+    height: 160px;
+    object-fit: cover;
+}
+
+.history-thumb {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Badges maladie */
+.disease-badge {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+.disease-Potato___healthy {
+    background-color: #e3f6e8;
+    color: var(--agri-green-dark);
+}
+.disease-Potato___Early_blight {
+    background-color: #fff3cd;
+    color: #8a6416;
+}
+.disease-Potato___Late_blight {
+    background-color: #fde3e3;
+    color: #a3312f;
+}
+
+/* Upload */
+.upload-wrapper, .result-wrapper {
+    max-width: 700px;
+    margin: 0 auto;
+}
+.upload-drop {
+    border: 2px dashed var(--agri-pink);
+    border-radius: 16px;
+    padding: 50px 20px;
+    text-align: center;
+    cursor: pointer;
+    color: var(--agri-green-dark);
+    transition: background 0.2s ease;
+}
+.upload-drop:hover {
+    background-color: var(--agri-pink-light);
+}
+
+.result-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+/* Pagination */
+.pagination .page-link {
+    color: var(--agri-green-dark);
+    border-radius: 8px;
+    margin: 0 3px;
+    border: 1px solid #eee;
+}
+.pagination .page-item.active .page-link {
+    background: linear-gradient(90deg, var(--agri-pink), var(--agri-green));
+    border: none;
+    color: #fff;
+}

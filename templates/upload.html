@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Nouvelle analyse — AgriScan AI{% endblock %}
+
+{% block content %}
+<div class="upload-wrapper">
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <h4 class="fw-bold mb-1"><i class="bi bi-camera"></i> Analyser une feuille</h4>
+            <p class="text-muted mb-4">Téléverse une photo nette de la feuille de pomme de terre à analyser.</p>
+
+            <form method="POST" enctype="multipart/form-data" id="uploadForm">
+                <div class="upload-drop mb-3" id="dropZone">
+                    <i class="bi bi-cloud-arrow-up display-4"></i>
+                    <p class="mb-1">Clique ou glisse une image ici</p>
+                    <p class="text-muted small">Formats acceptés : JPG, PNG</p>
+                    <input type="file" name="image" id="imageInput" accept=".jpg,.jpeg,.png" required class="d-none">
+                </div>
+
+                <img id="preview" class="img-fluid rounded d-none mb-3" alt="Aperçu">
+
+                <button type="submit" class="btn btn-agri w-100" id="submitBtn">
+                    <i class="bi bi-search"></i> <span id="submitBtnText">Lancer l'analyse</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Résultat de l'analyse — AgriScan AI{% endblock %}
+
+{% block content %}
+<div class="result-wrapper">
+    <div class="card shadow-sm">
+        <div class="row g-0">
+            <div class="col-md-5">
+                <img src="{{ url_for('static', filename='uploads/' + analysis.filename) }}"
+                     class="img-fluid rounded-start result-image" alt="feuille analysée">
+            </div>
+            <div class="col-md-7">
+                <div class="card-body p-4">
+                    {% if analysis.warning %}
+                    <div class="alert alert-warning d-flex align-items-start gap-2" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill mt-1"></i>
+                        <div>{{ analysis.warning }}</div>
+                    </div>
+                    {% endif %}
+
+                    <span class="badge disease-badge disease-{{ analysis.disease }} mb-2">
+                        {{ analysis.disease.replace('Potato___', '').replace('_', ' ') }}
+                    </span>
+
+                    <h3 class="fw-bold">{{ analysis.disease.replace('Potato___', '').replace('_', ' ') }}</h3>
+
+                    <div class="confidence-bar mb-3">
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-agri" role="progressbar"
+                                 style="width: {{ analysis.confidence }}%"></div>
+                        </div>
+                        <p class="small text-muted mt-1">Score de confiance : <strong>{{ analysis.confidence }}%</strong></p>
+                    </div>
+
+                    <h6 class="fw-bold">📋 Recommandations</h6>
+                    <p>{{ analysis.recommendation }}</p>
+
+                    <p class="text-muted small">Analyse effectuée le {{ analysis.created_at.strftime('%d/%m/%Y à %H:%M') }}</p>
+
+                    <hr>
+
+                    <h6 class="fw-bold mb-2">🎯 Ce résultat est-il correct ?</h6>
+
+                    {% if analysis.is_accurate is none %}
+                    <div class="d-flex gap-2 mb-3 flex-wrap">
+                        <form method="POST" action="{{ url_for('feedback', analysis_id=analysis.id) }}">
+                            <input type="hidden" name="verdict" value="accurate">
+                            <button type="submit" class="btn btn-outline-success btn-sm">
+                                <i class="bi bi-hand-thumbs-up"></i> Précis
+                            </button>
+                        </form>
+
+                        <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="collapse" data-bs-target="#correctForm">
+                            <i class="bi bi-hand-thumbs-down"></i> Imprécis
+                        </button>
+                    </div>
+
+                    <div class="collapse" id="correctForm">
+                        <form method="POST" action="{{ url_for('feedback', analysis_id=analysis.id) }}" class="d-flex gap-2 mb-3 flex-wrap align-items-center">
+                            <input type="hidden" name="verdict" value="inaccurate">
+                            <select name="corrected_disease" class="form-select form-select-sm w-auto" required>
+                                <option value="" selected disabled>Quelle est la bonne maladie ?</option>
+                                <option value="Potato___healthy">Healthy</option>
+                                <option value="Potato___Early_blight">Early blight</option>
+                                <option value="Potato___Late_blight">Late blight</option>
+                            </select>
+                            <button type="submit" class="btn btn-danger btn-sm">Envoyer la correction</button>
+                        </form>
+                    </div>
+                    {% elif analysis.is_accurate %}
+                    <p class="text-success small mb-3"><i class="bi bi-check-circle"></i> Confirmé comme précis. Merci !</p>
+                    {% else %}
+                    <p class="text-danger small mb-3">
+                        <i class="bi bi-x-circle"></i> Signalé comme imprécis — bonne maladie renseignée :
+                        <strong>{{ analysis.corrected_disease.replace('Potato___', '').replace('_', ' ') }}</strong>
+                    </p>
+                    {% endif %}
+
+                    <div class="d-flex gap-2 mt-2 flex-wrap">
+                        <a href="{{ url_for('upload') }}" class="btn btn-agri">
+                            <i class="bi bi-camera"></i> Nouvelle analyse
+                        </a>
+                        <a href="{{ url_for('history') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-clock-history"></i> Historique
+                        </a>
+                        <form method="POST" action="{{ url_for('delete_analysis', analysis_id=analysis.id) }}"
+                              onsubmit="return confirm('Supprimer cette analyse définitivement ?');">
+                            <button type="submit" class="btn btn-outline-danger">
+                                <i class="bi bi-trash"></i> Supprimer
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

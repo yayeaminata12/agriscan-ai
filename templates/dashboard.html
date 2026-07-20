@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord — AgriScan AI{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0">Bonjour, {{ current_user.username }} 🌱</h2>
+        <p class="text-muted">Voici un aperçu de tes analyses</p>
+    </div>
+    <a href="{{ url_for('upload') }}" class="btn btn-agri">
+        <i class="bi bi-camera"></i> Nouvelle analyse
+    </a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card stat-card shadow-sm">
+            <div class="card-body">
+                <div class="stat-number">{{ total }}</div>
+                <div class="stat-label">Analyses réalisées</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h5 class="fw-bold mb-3">Analyses récentes</h5>
+
+{% if recent %}
+<div class="row">
+    {% for a in recent %}
+    <div class="col-md-6 col-lg-4 mb-3">
+        <div class="card h-100 shadow-sm">
+            <img src="{{ url_for('static', filename='uploads/' + a.filename) }}" class="card-img-top result-thumb" alt="feuille">
+            <div class="card-body">
+                <span class="badge disease-badge disease-{{ a.disease }}">
+                    {{ a.disease.replace('Potato___', '').replace('_', ' ') }}
+                </span>
+                <p class="mb-1 mt-2"><strong>{{ a.confidence }}%</strong> de confiance</p>
+                <p class="text-muted small mb-2">{{ a.created_at.strftime('%d/%m/%Y %H:%M') }}</p>
+                <div class="d-flex gap-1">
+                    <a href="{{ url_for('result', analysis_id=a.id) }}" class="btn btn-sm btn-outline-secondary">Voir le détail</a>
+                    <form method="POST" action="{{ url_for('delete_analysis', analysis_id=a.id) }}"
+                          onsubmit="return confirm('Supprimer cette analyse ?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5 text-muted">
+    <i class="bi bi-camera display-4"></i>
+    <p class="mt-3">Aucune analyse pour le moment. Lance ta première analyse !</p>
+</div>
+{% endif %}
+{% endblock %}

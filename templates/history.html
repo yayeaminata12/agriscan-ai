@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Historique — AgriScan AI{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <h2 class="fw-bold mb-0"><i class="bi bi-clock-history"></i> Historique des analyses</h2>
+    {% if analyses %}
+    <a href="{{ url_for('export_feedback') }}" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-download"></i> Exporter le feedback (pour réentraînement)
+    </a>
+    {% endif %}
+</div>
+
+{% if analyses %}
+<div class="table-responsive">
+    <table class="table table-hover align-middle bg-white shadow-sm rounded">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Maladie détectée</th>
+                <th>Confiance</th>
+                <th>Feedback</th>
+                <th>Date</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in analyses %}
+            <tr>
+                <td>
+                    <img src="{{ url_for('static', filename='uploads/' + a.filename) }}"
+                         class="history-thumb" alt="feuille">
+                </td>
+                <td>
+                    <span class="badge disease-badge disease-{{ a.disease }}">
+                        {{ a.disease.replace('Potato___', '').replace('_', ' ') }}
+                    </span>
+                </td>
+                <td>{{ a.confidence }}%</td>
+                <td>
+                    {% if a.is_accurate is none %}
+                        <span class="text-muted small">—</span>
+                    {% elif a.is_accurate %}
+                        <span class="text-success small"><i class="bi bi-check-circle"></i> Précis</span>
+                    {% else %}
+                        <span class="text-danger small"><i class="bi bi-x-circle"></i> Corrigé</span>
+                    {% endif %}
+                </td>
+                <td>{{ a.created_at.strftime('%d/%m/%Y %H:%M') }}</td>
+                <td>
+                    <div class="d-flex gap-1">
+                        <a href="{{ url_for('result', analysis_id=a.id) }}" class="btn btn-sm btn-outline-secondary">
+                            Voir
+                        </a>
+                        <form method="POST" action="{{ url_for('delete_analysis', analysis_id=a.id) }}"
+                              onsubmit="return confirm('Supprimer cette analyse ?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="text-center py-5 text-muted">
+    <i class="bi bi-inbox display-4"></i>
+    <p class="mt-3">Aucune analyse enregistrée pour le moment.</p>
+</div>
+{% endif %}
+
+{% if pagination and pagination.pages > 1 %}
+<nav class="d-flex justify-content-center mt-4">
+    <ul class="pagination">
+        <li class="page-item {% if not pagination.has_prev %}disabled{% endif %}">
+            <a class="page-link" href="{{ url_for('history', page=pagination.prev_num) if pagination.has_prev else '#' }}">
+                <i class="bi bi-chevron-left"></i>
+            </a>
+        </li>
+        {% for p in pagination.iter_pages() %}
+            {% if p %}
+                <li class="page-item {% if p == pagination.page %}active{% endif %}">
+                    <a class="page-link" href="{{ url_for('history', page=p) }}">{{ p }}</a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">…</span></li>
+            {% endif %}
+        {% endfor %}
+        <li class="page-item {% if not pagination.has_next %}disabled{% endif %}">
+            <a class="page-link" href="{{ url_for('history', page=pagination.next_num) if pagination.has_next else '#' }}">
+                <i class="bi bi-chevron-right"></i>
+            </a>
+        </li>
+    </ul>
+</nav>
+{% endif %}
+{% endblock %}
